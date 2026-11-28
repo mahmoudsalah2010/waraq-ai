@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c27">
+<title>ورّاق AI 2.0</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf5f0;background:#0b1715}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#174b3c 0,transparent 34%),#0b1715;min-height:100vh}
+header{padding:28px 18px 38px;border-bottom:1px solid #ffffff16}.wrap{max-width:920px;margin:auto}
+.brand{font-size:30px;font-weight:850;letter-spacing:-1px}.brand span{color:#65d6a6}.tag{color:#b7cfc4;margin-top:6px}
+main{max-width:920px;margin:24px auto;padding:0 14px 50px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}
+.panel,.side{background:#12231f;border:1px solid #ffffff18;border-radius:20px;padding:20px;box-shadow:0 15px 45px #0003}
+h2{font-size:19px;margin:0 0 8px}.muted{color:#a9c0b6;font-size:14px;line-height:1.7}
+label{display:block;font-weight:650;margin:15px 0 7px;font-size:14px}
+input,select,textarea{width:100%;border:1px solid #315247;border-radius:12px;padding:12px;background:#0d1c18;color:#f3fff9;font:inherit}
+input[type=file]{padding:10px}textarea{min-height:82px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:750;cursor:pointer}
+.primary{background:#55d39b;color:#082219;width:100%;margin-top:18px}.secondary{background:#203d33;color:#d9f6e8;width:100%;margin-top:9px}
+button:disabled{opacity:.55;cursor:wait}.result{white-space:pre-wrap;line-height:1.9;background:#0c1b17;border:1px solid #29483d;padding:16px;border-radius:14px;margin-top:16px;min-height:120px;overflow-wrap:anywhere}
+.result:empty:before{content:"نتيجة التحليل هتظهر هنا.";color:#8ea99c}
+.history-item{border:1px solid #29483d;padding:10px;border-radius:11px;margin-top:9px;cursor:pointer;font-size:13px;overflow-wrap:anywhere}
+.history-item small{display:block;color:#91aa9e;margin-top:4px}.note{font-size:12px;color:#91aa9e;line-height:1.8;margin-top:14px}
+.hidden{display:none!important}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{margin-top:10px}
+@media(max-width:700px){main{grid-template-columns:1fr}.side{order:2}.grid{grid-template-columns:1fr}.panel,.side{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">ورّاق <span>AI 2.0</span></div><div class="tag">افهم مستنداتك، واستخرج أهم ما فيها بسهولة.</div></div></header>
+<main>
+<section class="panel">
+<h2>حلّل مستندك</h2>
+<p class="muted">ارفع ملف PDF أو صورة، وحدد نوع المساعدة المطلوبة.</p>
+<form id="form">
+<label for="document">الملف</label>
+<input id="document" name="document" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required>
+<div class="grid">
+<div><label for="task">نوع المهمة</label>
+<select id="task" name="task">
+<option value="summary">تلخيص المستند</option>
+<option value="extract">استخراج البيانات</option>
+<option value="table">تنظيم البيانات في جدول</option>
+<option value="questions">إنشاء أسئلة وإجابات</option>
+<option value="keypoints">النقاط والتعريفات والتواريخ</option>
+<option value="ask">اسأل عن المستند</option>
+</select></div>
+<div><label for="language">لغة النتيجة</label>
+<select id="language" name="language"><option value="Arabic">العربية</option><option value="English">English</option></select></div>
+</div>
+<div id="lengthWrap"><label for="length">طول التلخيص</label>
+<select id="length" name="length"><option value="short">قصير</option><option value="medium" selected>متوسط</option><option value="detailed">تفصيلي</option></select></div>
+<div id="questionWrap" class="hidden"><label for="question">اكتب سؤالك</label><textarea id="question" name="question" placeholder="مثال: ما أهم نتيجة وصل إليها المستند؟"></textarea></div>
+<button class="primary" id="submit" type="submit">ابدأ التحليل بالذكاء الاصطناعي</button>
+</form>
+<div id="status" class="result" aria-live="polite"></div>
+<div class="actions"><button class="secondary" id="copy" type="button">نسخ النتيجة</button><button class="secondary" id="pdf" type="button">حفظ PDF / طباعة</button></div>
+<p class="note">تنبيه خصوصية: لا ترفع مستندات سرية أو بيانات شخصية حساسة. يُرسل الملف إلى مزود الذكاء الاصطناعي للتحليل. الحد الأقصى 100 ميجابايت.</p>
+</section>
+<aside class="side">
+<h2>سجل النتائج</h2><p class="muted">السجل محفوظ على هذا المتصفح فقط.</p>
+<div id="history"></div><button class="secondary" id="clearHistory" type="button">مسح السجل</button>
+</aside>
+</main>
+<script>
+const form=document.getElementById("form"), statusBox=document.getElementById("status");
+const button=document.getElementById("submit"), task=document.getElementById("task");
+const questionWrap=document.getElementById("questionWrap"), lengthWrap=document.getElementById("lengthWrap");
+let currentTitle="نتيجة ورّاق AI";
+const historyKey="waraq_ai_history_v2";
+function refreshOptions(){
+ questionWrap.classList.toggle("hidden",task.value!=="ask");
+ lengthWrap.classList.toggle("hidden",task.value!=="summary");
+}
+task.addEventListener("change",refreshOptions);refreshOptions();
+function getHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||"[]")}catch{return []}}
+function saveHistory(title,result){
+ const items=getHistory();items.unshift({title,result,date:new Date().toLocaleString()});
+ localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)));renderHistory();
+}
+function renderHistory(){
+ const box=document.getElementById("history"),items=getHistory();box.replaceChildren();
+ if(!items.length){box.innerHTML='<p class="muted">لسه مفيش نتائج محفوظة.</p>';return;}
+ items.forEach((item,index)=>{
+  const el=document.createElement("div");el.className="history-item";
+  const name=document.createElement("strong");name.textContent=item.title;
+  const date=document.createElement("small");date.textContent=item.date;
+  el.append(name,date);el.addEventListener("click",()=>{currentTitle=item.title;statusBox.textContent=item.result;});
+  box.append(el);
+ });
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const file=document.getElementById("document").files[0];
+ if(!file){statusBox.textContent="من فضلك اختر ملفاً أولاً.";return;}
+ if(file.size>100*1024*1024){statusBox.textContent="حجم الملف أكبر من 100 ميجابايت.";return;}
+ const data=new FormData(form);button.disabled=true;button.textContent="جاري التحليل…";
+ statusBox.textContent="ورّاق بيقرأ المستند الآن. الملفات الكبيرة قد تستغرق وقتاً أطول.";
+ try{
+  const response=await fetch("/api/analyze",{method:"POST",body:data});
+  const body=await response.json();if(!response.ok)throw new Error(body.error||"تعذر التحليل.");
+  const result=body.result||"لا توجد نتيجة.";statusBox.textContent=result;
+  currentTitle=file.name;saveHistory(file.name,result);
+ }catch(err){statusBox.textContent=err.message||"حدث خطأ. حاول مرة أخرى.";}
+ finally{button.disabled=false;button.textContent="ابدأ التحليل بالذكاء الاصطناعي";}
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const text=statusBox.textContent.trim();if(!text)return;
+ try{await navigator.clipboard.writeText(text);alert("تم نسخ النتيجة.");}
+ catch{alert("المتصفح لم يسمح بالنسخ. حدّد النص وانسخه يدوياً.");}
+});
+document.getElementById("pdf").addEventListener("click",()=>{
+ const text=statusBox.textContent.trim();if(!text){alert("لا توجد نتيجة لحفظها.");return;}
+ const w=window.open("","_blank");if(!w){alert("اسمح بفتح النوافذ المنبثقة ثم حاول مرة أخرى.");return;}
+ const safe=text.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ const safeTitle=currentTitle.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>${safeTitle}</title><style>body{font-family:Arial,sans-serif;padding:35px;line-height:2;white-space:pre-wrap;color:#17251f}h1{font-size:22px}</style><h1>${currentTitle.replace(/[&<>]/g,"")}</h1><div>${safe}</div><script>window.onload=()=>window.print()<\/script></html>`);
+ w.document.close();
+});
+document.getElementById("clearHistory").addEventListener("click",()=>{
+ if(confirm("تمسح كل النتائج المحفوظة على هذا المتصفح؟")){localStorage.removeItem(historyKey);renderHistory();}
+});
+renderHistory();
+</script>
+</body></html>

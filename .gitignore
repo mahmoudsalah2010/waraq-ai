@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+*.backup
+*.before-v2
+*.retry-backup
+*.mp3
+*.zip
+index.before-v2.html
+patch-retry.mjs
