@@ -25,10 +25,104 @@ button:disabled{opacity:.55;cursor:wait}.result{white-space:pre-wrap;line-height
 .history-item small{display:block;color:#91aa9e;margin-top:4px}.note{font-size:12px;color:#91aa9e;line-height:1.8;margin-top:14px}
 .hidden{display:none!important}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{margin-top:10px}
 @media(max-width:700px){main{grid-template-columns:1fr}.side{order:2}.grid{grid-template-columns:1fr}.panel,.side{padding:16px}}
+
+:root{--bg:#0b1715;--panel:#12231f;--field:#0d1c18;--accent:#55d39b;--text:#eaf5f0;--muted:#a9c0b6;--border:#315247}
+body{background:radial-gradient(circle at 85% 0,#174b3c 0,transparent 34%),var(--bg);color:var(--text)}
+.panel,.side{background:var(--panel)}
+input,select,textarea{background:var(--field);color:var(--text);border-color:var(--border)}
+.primary{background:var(--accent);color:var(--bg)}
+.secondary{background:var(--border);color:var(--text)}
+.result{background:var(--field);border-color:var(--border)}
+body[data-theme="classic"]{--bg:#f1f6ff;--panel:#ffffff;--field:#f5f8ff;--accent:#2878e8;--text:#172b4d;--muted:#63748d;--border:#cbd8ed}
+body[data-theme="classic"]{background:linear-gradient(135deg,#e7f0ff,#f8fbff)}
+body[data-theme="dark"]{--bg:#100d1c;--panel:#1d1730;--field:#130f22;--accent:#a78bfa;--text:#f4efff;--muted:#c1b5d9;--border:#49366d}
+body[data-theme="dark"]{background:radial-gradient(circle at top,#39245c,#100d1c 65%)}
+body[data-theme="luxury"]{--bg:#f4eee2;--panel:#fffaf0;--field:#f7f0e3;--accent:#c49a45;--text:#46351d;--muted:#857454;--border:#d9c69e}
+body[data-theme="luxury"]{background:linear-gradient(135deg,#eee1c8,#fbf7ef)}
+body[data-theme="modern"]{--bg:#edf2ff;--panel:#ffffff;--field:#f4f5ff;--accent:#6559e8;--text:#202044;--muted:#6c6c91;--border:#c8c9ef}
+body[data-theme="modern"]{background:linear-gradient(135deg,#e5f5ff,#eee7ff)}
+
+:root{--empty-result:"نتيجة التحليل هتظهر هنا."} .result:empty:before{content:var(--empty-result)}\n
+.result table{width:100%;border-collapse:collapse;margin:14px 0;white-space:normal;min-width:420px;background:var(--field);color:var(--text)}
+.result{overflow-x:auto}
+.result th,.result td{border:1px solid var(--border);padding:10px;text-align:right;vertical-align:top;line-height:1.7}
+.result th{font-weight:700;background:var(--border)}
+.result tr:nth-child(even) td{background:rgba(128,128,128,.07)}
+.result p{white-space:pre-wrap}
+
+
+/* تحسين عرض جداول ورّاق على الموبايل */
+.result{overflow-x:auto!important}
+.result table{
+ width:900px!important;
+ min-width:900px!important;
+ table-layout:fixed!important;
+}
+.result th,.result td{
+ min-width:0!important;
+ padding:14px 12px!important;
+ font-size:15px;
+ line-height:1.9;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ word-break:normal;
+ vertical-align:middle;
+}
+
+
+.quiz-player{margin-top:16px}
+.quiz-card{background:var(--field);border:1px solid var(--border);border-radius:16px;padding:18px}
+.quiz-progress{color:var(--muted);font-size:14px;margin-bottom:12px}
+.quiz-question{font-size:19px;line-height:1.8;margin:8px 0 18px}
+.quiz-answer-area{display:grid;gap:10px}
+.quiz-choice{width:100%;text-align:right;background:var(--panel);color:var(--text);border:1px solid var(--border)}
+.quiz-choice:disabled{opacity:.7}
+.quiz-input{width:100%;margin:5px 0 12px}
+.quiz-feedback{padding:13px;border-radius:12px;margin-top:14px;line-height:1.8;white-space:pre-wrap}
+.quiz-feedback p{margin:7px 0}
+.quiz-feedback.correct{background:#164b35;color:#eafff1;border:1px solid #36a66c}
+.quiz-feedback.incorrect{background:#552b30;color:#fff0f0;border:1px solid #c45a65}
+.quiz-actions{margin-top:12px}
+.quiz-next{width:100%}
+.quiz-score{font-size:24px;font-weight:800}
+.quiz-final{text-align:center}
+
+
+.flashcard-answer{margin:16px 0;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--accent);line-height:1.9;white-space:pre-wrap}
+.flashcard-button{padding:12px 16px;border-radius:10px;background:var(--accent);color:white;border:0;cursor:pointer;margin:6px}
+.flashcard-button:disabled{opacity:.4;cursor:not-allowed}
+.flashcard-actions{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">ورّاق <span>AI 2.0</span></div><div class="tag">افهم مستنداتك، واستخرج أهم ما فيها بسهولة.</div></div></header>
+<header><div class="wrap"><div class="brand">ورّاق <span>AI 2.0</span></div><div class="tag">افهم مستنداتك، واستخرج أهم ما فيها بسهولة.</div>
+<div class="grid" style="margin-top:15px">
+<div>
+<label for="themeChoice">شكل واجهة التطبيق</label>
+<select id="themeChoice">
+<option value="classic">🔵 الكلاسيكية</option>
+<option value="dark">🌙 الداكنة</option>
+<option value="luxury">✨ الفاخرة</option>
+<option value="modern">🌈 العصرية</option>
+</select>
+</div>
+<div>
+<label for="appLanguage">لغة التطبيق</label>
+<select id="appLanguage">
+<option value="Arabic">🇪🇬 العربية</option>
+<option value="English">🇬🇧 English</option>
+<option value="French">🇫🇷 Français</option>
+<option value="Spanish">🇪🇸 Español</option>
+<option value="Italian">🇮🇹 Italiano</option>
+<option value="Chinese">🇨🇳 中文</option>
+<option value="Russian">🇷🇺 Русский</option>
+<option value="Japanese">🇯🇵 日本語</option>
+<option value="Korean">🇰🇷 한국어</option>
+<option value="Portuguese">🇵🇹 Português</option>
+</select>
+</div>
+</div></div></header>
 <main>
 <section class="panel">
 <h2>حلّل مستندك</h2>
@@ -43,11 +137,56 @@ button:disabled{opacity:.55;cursor:wait}.result{white-space:pre-wrap;line-height
 <option value="extract">استخراج البيانات</option>
 <option value="table">تنظيم البيانات في جدول</option>
 <option value="questions">إنشاء أسئلة وإجابات</option>
+<option value="flashcards">بطاقات المراجعة | Flashcards</option>
 <option value="keypoints">النقاط والتعريفات والتواريخ</option>
 <option value="ask">اسأل عن المستند</option>
 </select></div>
 <div><label for="language">لغة النتيجة</label>
-<select id="language" name="language"><option value="Arabic">العربية</option><option value="English">English</option></select></div>
+<select id="language" name="language">
+<option value="Arabic">🇪🇬 العربية</option>
+<option value="English">🇬🇧 English</option>
+<option value="French">🇫🇷 Français</option>
+<option value="Spanish">🇪🇸 Español</option>
+<option value="Italian">🇮🇹 Italiano</option>
+<option value="Chinese">🇨🇳 中文</option>
+<option value="Russian">🇷🇺 Русский</option>
+<option value="Japanese">🇯🇵 日本語</option>
+<option value="Korean">🇰🇷 한국어</option>
+<option value="Portuguese">🇵🇹 Português</option>
+</select></div>
+</div>
+
+<div id="quizSettings" class="hidden">
+  <h3>اختبار ورّاق | Waraq Quiz</h3>
+  <label>أنواع الأسئلة</label>
+  <div class="quiz-types">
+    <label><input type="checkbox" name="quizTypes" value="multiple_choice" checked> اختيار من متعدد</label>
+    <label><input type="checkbox" name="quizTypes" value="true_false" checked> صح أو خطأ</label>
+    <label><input type="checkbox" name="quizTypes" value="fill_blank" checked> أكمل الفراغ</label>
+    <label><input type="checkbox" name="quizTypes" value="essay" checked> أسئلة مقالية</label>
+  </div>
+  <label for="quizCount">عدد الأسئلة</label>
+  <select id="quizCount" name="quizCount">
+    <option value="5">5 أسئلة</option>
+    <option value="10" selected>10 أسئلة</option>
+    <option value="15">15 سؤالاً</option>
+    <option value="20">20 سؤالاً</option>
+  </select>
+  <label for="quizDifficulty">مستوى الصعوبة</label>
+  <select id="quizDifficulty" name="quizDifficulty">
+    <option value="easy">سهل</option>
+    <option value="medium" selected>متوسط</option>
+    <option value="hard">صعب</option>
+  </select>
+</div>
+<div id="flashcardsSettings" class="hidden">
+<label for="flashcardsCount">عدد بطاقات المراجعة</label>
+<select id="flashcardsCount" name="flashcardsCount">
+<option value="5">5 بطاقات</option>
+<option value="10" selected>10 بطاقات</option>
+<option value="15">15 بطاقة</option>
+<option value="20">20 بطاقة</option>
+</select>
 </div>
 <div id="lengthWrap"><label for="length">طول التلخيص</label>
 <select id="length" name="length"><option value="short">قصير</option><option value="medium" selected>متوسط</option><option value="detailed">تفصيلي</option></select></div>
@@ -55,6 +194,7 @@ button:disabled{opacity:.55;cursor:wait}.result{white-space:pre-wrap;line-height
 <button class="primary" id="submit" type="submit">ابدأ التحليل بالذكاء الاصطناعي</button>
 </form>
 <div id="status" class="result" aria-live="polite"></div>
+<div id="quizPlayer" class="quiz-player hidden" aria-live="polite"></div>
 <div class="actions"><button class="secondary" id="copy" type="button">نسخ النتيجة</button><button class="secondary" id="pdf" type="button">حفظ PDF / طباعة</button></div>
 <p class="note">تنبيه خصوصية: لا ترفع مستندات سرية أو بيانات شخصية حساسة. يُرسل الملف إلى مزود الذكاء الاصطناعي للتحليل. الحد الأقصى 100 ميجابايت.</p>
 </section>
@@ -63,15 +203,137 @@ button:disabled{opacity:.55;cursor:wait}.result{white-space:pre-wrap;line-height
 <div id="history"></div><button class="secondary" id="clearHistory" type="button">مسح السجل</button>
 </aside>
 </main>
+
 <script>
+(() => {
+const translations = {"Arabic":["افهم مستنداتك، واستخرج أهم ما فيها بسهولة.","شكل واجهة التطبيق","🔵 الكلاسيكية","🌙 الداكنة","✨ الفاخرة","🌈 العصرية","حلّل مستندك","ارفع ملف PDF أو صورة، وحدد نوع المساعدة المطلوبة.","الملف","نوع المهمة","لغة النتيجة","تلخيص المستند","استخراج البيانات","تنظيم البيانات في جدول","إنشاء أسئلة وإجابات","النقاط والتعريفات والتواريخ","اسأل عن المستند","طول التلخيص","قصير","متوسط","تفصيلي","اكتب سؤالك","مثال: ما أهم نتيجة وصل إليها المستند؟","ابدأ التحليل بالذكاء الاصطناعي","نسخ النتيجة","حفظ PDF / طباعة","تنبيه خصوصية: لا ترفع مستندات سرية أو بيانات شخصية حساسة. يُرسل الملف إلى مزود الذكاء الاصطناعي للتحليل. الحد الأقصى 100 ميجابايت.","سجل النتائج","السجل محفوظ على هذا المتصفح فقط.","لسه مفيش نتائج محفوظة.","مسح السجل","نتيجة التحليل هتظهر هنا."],"English":["Understand your documents and extract key information easily.","App appearance","🔵 Classic","🌙 Dark","✨ Luxury","🌈 Modern","Analyze your document","Upload a PDF or image and choose the help you need.","File","Task type","Result language","Summarize document","Extract data","Organize data in a table","Generate questions and answers","Key points, definitions and dates","Ask about document","Summary length","Short","Medium","Detailed","Write your question","Example: What is the main conclusion of the document?","Start AI analysis","Copy result","Save PDF / Print","Privacy notice: Do not upload confidential documents or sensitive personal data. Your file is sent to the AI provider for analysis. Maximum size: 100 MB.","Results history","History is saved only in this browser.","No saved results yet.","Clear history","Your analysis will appear here."],"French":["Comprenez vos documents et extrayez les informations essentielles.","Apparence","🔵 Classique","🌙 Sombre","✨ Luxe","🌈 Moderne","Analyser votre document","Téléversez un PDF ou une image et choisissez l'aide souhaitée.","Fichier","Type de tâche","Langue du résultat","Résumer le document","Extraire les données","Organiser en tableau","Créer des questions et réponses","Points clés, définitions et dates","Poser une question","Longueur du résumé","Court","Moyen","Détaillé","Écrivez votre question","Exemple : Quelle est la principale conclusion du document ?","Commencer l'analyse IA","Copier le résultat","Enregistrer PDF / Imprimer","Confidentialité : ne téléversez pas de documents confidentiels ni de données personnelles sensibles. Taille maximale : 100 Mo.","Historique des résultats","L'historique est enregistré uniquement dans ce navigateur.","Aucun résultat enregistré.","Effacer l'historique","Votre analyse apparaîtra ici."],"Spanish":["Comprende tus documentos y extrae la información importante.","Apariencia","🔵 Clásica","🌙 Oscura","✨ Lujosa","🌈 Moderna","Analiza tu documento","Sube un PDF o una imagen y elige la ayuda que necesitas.","Archivo","Tipo de tarea","Idioma del resultado","Resumir documento","Extraer datos","Organizar en una tabla","Crear preguntas y respuestas","Puntos clave, definiciones y fechas","Preguntar sobre el documento","Longitud del resumen","Corto","Medio","Detallado","Escribe tu pregunta","Ejemplo: ¿Cuál es la conclusión principal del documento?","Iniciar análisis con IA","Copiar resultado","Guardar PDF / Imprimir","Privacidad: No subas documentos confidenciales ni datos personales sensibles. Tamaño máximo: 100 MB.","Historial de resultados","El historial se guarda solo en este navegador.","No hay resultados guardados.","Borrar historial","Tu análisis aparecerá aquí."],"Italian":["Comprendi i tuoi documenti ed estrai le informazioni importanti.","Aspetto","🔵 Classico","🌙 Scuro","✨ Elegante","🌈 Moderno","Analizza il documento","Carica un PDF o un'immagine e scegli il tipo di assistenza.","File","Tipo di attività","Lingua del risultato","Riassumi il documento","Estrai dati","Organizza in tabella","Crea domande e risposte","Punti chiave, definizioni e date","Chiedi informazioni","Lunghezza del riassunto","Breve","Medio","Dettagliato","Scrivi la tua domanda","Esempio: Qual è la conclusione principale del documento?","Avvia analisi AI","Copia risultato","Salva PDF / Stampa","Privacy: non caricare documenti riservati o dati personali sensibili. Dimensione massima: 100 MB.","Cronologia risultati","La cronologia è salvata solo in questo browser.","Nessun risultato salvato.","Cancella cronologia","L'analisi apparirà qui."],"Chinese":["轻松理解文档并提取重要信息。","界面外观","🔵 经典","🌙 深色","✨ 奢华","🌈 现代","分析文档","上传 PDF 或图片，并选择所需的帮助类型。","文件","任务类型","结果语言","文档摘要","提取数据","整理成表格","生成问题和答案","重点、定义和日期","询问文档","摘要长度","简短","中等","详细","输入问题","例如：文档的主要结论是什么？","开始 AI 分析","复制结果","保存 PDF / 打印","隐私提示：请勿上传机密文件或敏感个人信息。最大文件大小：100 MB。","结果记录","记录仅保存在此浏览器中。","暂无保存的结果。","清除记录","分析结果将显示在这里。"],"Russian":["Понимайте документы и извлекайте важную информацию.","Внешний вид","🔵 Классическая","🌙 Тёмная","✨ Роскошная","🌈 Современная","Анализ документа","Загрузите PDF или изображение и выберите нужную помощь.","Файл","Тип задачи","Язык результата","Краткое содержание","Извлечь данные","Организовать в таблицу","Создать вопросы и ответы","Ключевые пункты, определения и даты","Задать вопрос","Длина резюме","Кратко","Средне","Подробно","Введите вопрос","Например: Каков главный вывод документа?","Начать анализ ИИ","Копировать результат","Сохранить PDF / Печать","Конфиденциальность: не загружайте секретные документы или личные данные. Максимальный размер: 100 МБ.","История результатов","История хранится только в этом браузере.","Сохранённых результатов пока нет.","Очистить историю","Результат анализа появится здесь."],"Japanese":["文書を理解し、重要な情報を簡単に抽出できます。","アプリの外観","🔵 クラシック","🌙 ダーク","✨ ラグジュアリー","🌈 モダン","文書を分析","PDFまたは画像をアップロードし、必要な機能を選択してください。","ファイル","タスクの種類","結果の言語","文書を要約","データを抽出","表に整理","質問と回答を作成","重要項目・定義・日付","文書について質問","要約の長さ","短い","標準","詳細","質問を入力","例：文書の主な結論は何ですか？","AI分析を開始","結果をコピー","PDF保存 / 印刷","プライバシー：機密文書や個人情報をアップロードしないでください。最大サイズ：100 MB。","結果の履歴","履歴はこのブラウザーにのみ保存されます。","保存された結果はありません。","履歴を消去","分析結果がここに表示されます。"],"Korean":["문서를 이해하고 중요한 정보를 쉽게 추출하세요.","앱 화면","🔵 클래식","🌙 다크","✨ 럭셔리","🌈 모던","문서 분석","PDF 또는 이미지를 업로드하고 원하는 작업을 선택하세요.","파일","작업 유형","결과 언어","문서 요약","데이터 추출","표로 정리","질문과 답변 만들기","핵심 내용, 정의 및 날짜","문서에 질문하기","요약 길이","짧게","보통","자세히","질문 입력","예: 문서의 주요 결론은 무엇인가요?","AI 분석 시작","결과 복사","PDF 저장 / 인쇄","개인정보 보호: 기밀 문서나 민감한 개인정보를 업로드하지 마세요. 최대 크기: 100MB.","결과 기록","기록은 이 브라우저에만 저장됩니다.","저장된 결과가 없습니다.","기록 삭제","분석 결과가 여기에 표시됩니다."],"Portuguese":["Compreenda seus documentos e extraia informações importantes.","Aparência","🔵 Clássico","🌙 Escuro","✨ Luxuoso","🌈 Moderno","Analisar documento","Envie um PDF ou uma imagem e escolha a ajuda desejada.","Arquivo","Tipo de tarefa","Idioma do resultado","Resumir documento","Extrair dados","Organizar em tabela","Criar perguntas e respostas","Pontos-chave, definições e datas","Perguntar sobre o documento","Tamanho do resumo","Curto","Médio","Detalhado","Digite sua pergunta","Exemplo: Qual é a principal conclusão do documento?","Iniciar análise com IA","Copiar resultado","Salvar PDF / Imprimir","Privacidade: não envie documentos confidenciais ou dados pessoais sensíveis. Tamanho máximo: 100 MB.","Histórico de resultados","O histórico é salvo apenas neste navegador.","Nenhum resultado salvo.","Limpar histórico","Sua análise aparecerá aqui."]};
+const keys = ["tag","themeLabel","classic","dark","luxury","modern","heading","intro","file","task","resultLanguage","summary","extract","table","questions","keypoints","ask","length","short","medium","detailed","question","placeholder","start","copy","pdf","privacy","history","historyInfo","empty","clear","emptyResult"];
+const languageNames = {Arabic:"ar",English:"en",French:"fr",Spanish:"es",Italian:"it",Chinese:"zh",Russian:"ru",Japanese:"ja",Korean:"ko",Portuguese:"pt"};
+const appLanguage = document.getElementById("appLanguage");
+const theme = document.getElementById("themeChoice");
+const savedLanguage = localStorage.getItem("waraq_app_language") || "Arabic";
+const savedTheme = localStorage.getItem("waraq_theme") || "modern";
+appLanguage.value = translations[savedLanguage] ? savedLanguage : "Arabic";
+theme.value = savedTheme;
+document.body.dataset.theme = savedTheme;
+
+function applyLanguage(language) {
+const values = translations[language] || translations.Arabic;
+const t = Object.fromEntries(keys.map((key,i) => [key,values[i]]));
+document.documentElement.lang = languageNames[language] || "ar";
+document.documentElement.dir = language === "Arabic" ? "rtl" : "ltr";
+document.body.dir = document.documentElement.dir;
+
+document.querySelector(".tag").textContent = t.tag;
+document.querySelector('label[for="themeChoice"]').textContent = t.themeLabel;
+[...theme.options].forEach((o,i) => o.textContent = [t.classic,t.dark,t.luxury,t.modern][i]);
+document.querySelector('label[for="appLanguage"]').textContent = language === "Arabic" ? "لغة التطبيق" : language === "English" ? "App language" : language === "French" ? "Langue de l'application" : language === "Spanish" ? "Idioma de la aplicación" : language === "Italian" ? "Lingua dell'app" : language === "Chinese" ? "应用语言" : language === "Russian" ? "Язык приложения" : language === "Japanese" ? "アプリの言語" : language === "Korean" ? "앱 언어" : "Idioma do aplicativo";
+document.querySelector(".panel h2").textContent = t.heading;
+document.querySelector(".panel > p.muted").textContent = t.intro;
+document.querySelector('label[for="document"]').textContent = t.file;
+document.querySelector('label[for="task"]').textContent = t.task;
+document.querySelector('label[for="language"]').textContent = t.resultLanguage;
+const taskSelect = document.getElementById("task");
+const taskLabels = {
+  summary: t.summary,
+  extract: t.extract,
+  table: t.table,
+  questions: t.questions,
+  flashcards: "بطاقات المراجعة | Flashcards",
+  keypoints: t.keypoints,
+  ask: t.ask
+};
+Object.entries(taskLabels).forEach(([value,label]) => {
+  const option = Array.from(taskSelect.options).find(o => o.value === value);
+  if (option) option.textContent = label;
+});
+document.querySelector('label[for="length"]').textContent = t.length;
+const length = document.getElementById("length");
+[t.short,t.medium,t.detailed].forEach((v,i)=>length.options[i].textContent=v);
+document.querySelector('label[for="question"]').textContent = t.question;
+document.getElementById("question").placeholder = t.placeholder;
+document.getElementById("submit").textContent = t.start;
+document.getElementById("copy").textContent = t.copy;
+document.getElementById("pdf").textContent = t.pdf;
+document.querySelector(".note").textContent = t.privacy;
+document.querySelector(".side h2").textContent = t.history;
+document.querySelector(".side p.muted").textContent = t.historyInfo;
+document.getElementById("clearHistory").textContent = t.clear;
+document.body.style.setProperty("--empty-result", JSON.stringify(t.emptyResult));
+const history = document.getElementById("history");
+if (!history.children.length || history.querySelector(".muted")) {
+history.innerHTML = '<p class="muted"></p>';
+history.querySelector("p").textContent = t.empty;
+}
+localStorage.setItem("waraq_app_language",language);
+}
+appLanguage.addEventListener("change",()=>applyLanguage(appLanguage.value));
+theme.addEventListener("change",()=>{
+document.body.dataset.theme=theme.value;
+localStorage.setItem("waraq_theme",theme.value);
+});
+applyLanguage(appLanguage.value);
+})();
+</script>\n<script>
+
+const uiMessages = {"Arabic":{"choose":"من فضلك اختر ملفًا أولاً.","size":"حجم الملف أكبر من 100 ميجابايت.","loading":"جاري التحليل...","reading":"ورّاق يقرأ المستند، وقد تستغرق الملفات الكبيرة وقتًا أطول.","failed":"فشل التحليل.","noResult":"لا توجد نتيجة.","error":"حدث خطأ. حاول مرة أخرى.","start":"ابدأ التحليل بالذكاء الاصطناعي","copied":"تم نسخ النتيجة.","copyError":"تعذر النسخ تلقائيًا. حدد النص وانسخه يدويًا.","noPdf":"لا توجد نتيجة لحفظها.","popup":"اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.","confirm":"هل تريد حذف كل النتائج المحفوظة في هذا المتصفح؟","historyEmpty":"لسه مفيش نتائج محفوظة."},"English":{"choose":"Please select a file first.","size":"The file is larger than 100 MB.","loading":"Analyzing…","reading":"Waraq is reading your document. Large files may take longer.","failed":"Analysis failed.","noResult":"No result available.","error":"An error occurred. Please try again.","start":"Start AI Analysis","copied":"Result copied.","copyError":"The browser blocked copying. Please select and copy the text manually.","noPdf":"There is no result to save.","popup":"Allow pop-ups and try again.","confirm":"Delete all saved results from this browser?","historyEmpty":"No saved results yet."},"French":{"choose":"Veuillez d'abord choisir un fichier.","size":"Le fichier dépasse 100 Mo.","loading":"Analyse en cours…","reading":"Waraq lit votre document. Les fichiers volumineux peuvent prendre plus de temps.","failed":"Échec de l'analyse.","noResult":"Aucun résultat.","error":"Une erreur s'est produite. Réessayez.","start":"Démarrer l'analyse IA","copied":"Résultat copié.","copyError":"Le navigateur a bloqué la copie. Sélectionnez et copiez le texte manuellement.","noPdf":"Aucun résultat à enregistrer.","popup":"Autorisez les fenêtres pop-up puis réessayez.","confirm":"Supprimer tous les résultats enregistrés dans ce navigateur ?","historyEmpty":"Aucun résultat enregistré."},"Spanish":{"choose":"Selecciona un archivo primero.","size":"El archivo supera los 100 MB.","loading":"Analizando…","reading":"Waraq está leyendo tu documento. Los archivos grandes pueden tardar más.","failed":"Error en el análisis.","noResult":"No hay resultados.","error":"Ocurrió un error. Inténtalo de nuevo.","start":"Iniciar análisis con IA","copied":"Resultado copiado.","copyError":"El navegador bloqueó la copia. Selecciona y copia el texto manualmente.","noPdf":"No hay resultados para guardar.","popup":"Permite las ventanas emergentes e inténtalo de nuevo.","confirm":"¿Eliminar todos los resultados guardados en este navegador?","historyEmpty":"Aún no hay resultados guardados."},"Italian":{"choose":"Seleziona prima un file.","size":"Il file supera i 100 MB.","loading":"Analisi in corso…","reading":"Waraq sta leggendo il documento. I file grandi potrebbero richiedere più tempo.","failed":"Analisi non riuscita.","noResult":"Nessun risultato.","error":"Si è verificato un errore. Riprova.","start":"Avvia analisi AI","copied":"Risultato copiato.","copyError":"Il browser ha bloccato la copia. Seleziona e copia il testo manualmente.","noPdf":"Nessun risultato da salvare.","popup":"Consenti i popup e riprova.","confirm":"Eliminare tutti i risultati salvati in questo browser?","historyEmpty":"Nessun risultato salvato."},"Chinese":{"choose":"请先选择文件。","size":"文件超过 100 MB。","loading":"正在分析…","reading":"Waraq 正在读取文档。较大的文件可能需要更长时间。","failed":"分析失败。","noResult":"没有结果。","error":"发生错误，请重试。","start":"开始 AI 分析","copied":"结果已复制。","copyError":"浏览器阻止了复制。请手动选择并复制文本。","noPdf":"没有可保存的结果。","popup":"请允许弹出窗口后重试。","confirm":"要删除此浏览器中保存的所有结果吗？","historyEmpty":"暂无保存的结果。"},"Russian":{"choose":"Сначала выберите файл.","size":"Размер файла превышает 100 МБ.","loading":"Идёт анализ…","reading":"Waraq читает документ. Обработка больших файлов может занять больше времени.","failed":"Не удалось выполнить анализ.","noResult":"Нет результата.","error":"Произошла ошибка. Попробуйте ещё раз.","start":"Начать анализ ИИ","copied":"Результат скопирован.","copyError":"Браузер заблокировал копирование. Выделите и скопируйте текст вручную.","noPdf":"Нет результата для сохранения.","popup":"Разрешите всплывающие окна и попробуйте снова.","confirm":"Удалить все результаты, сохранённые в этом браузере?","historyEmpty":"Сохранённых результатов пока нет."},"Japanese":{"choose":"先にファイルを選択してください。","size":"ファイルサイズが100 MBを超えています。","loading":"分析中…","reading":"Waraqが文書を読み込んでいます。大きなファイルは時間がかかる場合があります。","failed":"分析に失敗しました。","noResult":"結果がありません。","error":"エラーが発生しました。もう一度お試しください。","start":"AI分析を開始","copied":"結果をコピーしました。","copyError":"ブラウザーがコピーを許可しませんでした。手動で選択してコピーしてください。","noPdf":"保存する結果がありません。","popup":"ポップアップを許可してから再試行してください。","confirm":"このブラウザーに保存されたすべての結果を削除しますか？","historyEmpty":"保存された結果はありません。"},"Korean":{"choose":"먼저 파일을 선택하세요.","size":"파일 크기가 100MB를 초과합니다.","loading":"분석 중…","reading":"Waraq가 문서를 읽고 있습니다. 큰 파일은 시간이 더 걸릴 수 있습니다.","failed":"분석에 실패했습니다.","noResult":"결과가 없습니다.","error":"오류가 발생했습니다. 다시 시도하세요.","start":"AI 분석 시작","copied":"결과를 복사했습니다.","copyError":"브라우저에서 복사를 허용하지 않았습니다. 텍스트를 직접 선택해 복사하세요.","noPdf":"저장할 결과가 없습니다.","popup":"팝업을 허용한 다음 다시 시도하세요.","confirm":"이 브라우저에 저장된 모든 결과를 삭제하시겠습니까?","historyEmpty":"저장된 결과가 없습니다."},"Portuguese":{"choose":"Selecione um arquivo primeiro.","size":"O arquivo excede 100 MB.","loading":"Analisando…","reading":"O Waraq está lendo seu documento. Arquivos grandes podem levar mais tempo.","failed":"Falha na análise.","noResult":"Nenhum resultado.","error":"Ocorreu um erro. Tente novamente.","start":"Iniciar análise com IA","copied":"Resultado copiado.","copyError":"O navegador bloqueou a cópia. Selecione e copie o texto manualmente.","noPdf":"Não há resultado para salvar.","popup":"Permita janelas pop-up e tente novamente.","confirm":"Excluir todos os resultados salvos neste navegador?","historyEmpty":"Nenhum resultado salvo."}};
+function ui(key) {
+  const lang = document.getElementById("appLanguage")?.value || "Arabic";
+  return (uiMessages[lang] || uiMessages.Arabic)[key];
+}
+
 const form=document.getElementById("form"), statusBox=document.getElementById("status");
 const button=document.getElementById("submit"), task=document.getElementById("task");
 const questionWrap=document.getElementById("questionWrap"), lengthWrap=document.getElementById("lengthWrap");
 let currentTitle="نتيجة ورّاق AI";
+
+function renderResult(result) {
+ statusBox.replaceChildren();
+ const parsed = new DOMParser().parseFromString(String(result), "text/html");
+ const allowed = new Set(["TABLE","THEAD","TBODY","TFOOT","TR","TH","TD","CAPTION","STRONG","B","EM","I","U","BR","P","DIV","UL","OL","LI","H1","H2","H3","H4","PRE","CODE","BLOCKQUOTE"]);
+ function clean(node, parent) {
+  if (node.nodeType === Node.TEXT_NODE) {
+   parent.appendChild(document.createTextNode(node.textContent));
+   return;
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) return;
+  if (!allowed.has(node.tagName)) {
+   node.childNodes.forEach(child => clean(child, parent));
+   return;
+  }
+  const el = document.createElement(node.tagName.toLowerCase());
+  node.childNodes.forEach(child => clean(child, el));
+  parent.appendChild(el);
+ }
+ parsed.body.childNodes.forEach(node => clean(node, statusBox));
+}
+
 const historyKey="waraq_ai_history_v2";
+
+const themeChoice = document.getElementById("themeChoice");
+const savedTheme = localStorage.getItem("waraq_theme") || "modern";
+themeChoice.value = savedTheme;
+document.body.dataset.theme = savedTheme;
+
+themeChoice.addEventListener("change", () => {
+  document.body.dataset.theme = themeChoice.value;
+  localStorage.setItem("waraq_theme", themeChoice.value);
+});
+
+const languageSelect = document.getElementById("language");
+const savedLanguage = localStorage.getItem("waraq_language");
+if (savedLanguage && [...languageSelect.options].some(o => o.value === savedLanguage)) {
+  languageSelect.value = savedLanguage;
+}
+languageSelect.addEventListener("change", () => {
+  localStorage.setItem("waraq_language", languageSelect.value);
+});
+
 function refreshOptions(){
  questionWrap.classList.toggle("hidden",task.value!=="ask");
  lengthWrap.classList.toggle("hidden",task.value!=="summary");
+ document.getElementById("quizSettings").classList.toggle("hidden",task.value!=="questions");
+ document.getElementById("flashcardsSettings").classList.toggle("hidden",task.value!=="flashcards");
 }
 task.addEventListener("change",refreshOptions);refreshOptions();
 function getHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||"[]")}catch{return []}}
@@ -86,41 +348,53 @@ function renderHistory(){
   const el=document.createElement("div");el.className="history-item";
   const name=document.createElement("strong");name.textContent=item.title;
   const date=document.createElement("small");date.textContent=item.date;
-  el.append(name,date);el.addEventListener("click",()=>{currentTitle=item.title;statusBox.textContent=item.result;});
+  el.append(name,date);el.addEventListener("click",()=>{currentTitle=item.title;renderResult(item.result);});
   box.append(el);
  });
 }
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  const file=document.getElementById("document").files[0];
- if(!file){statusBox.textContent="من فضلك اختر ملفاً أولاً.";return;}
- if(file.size>100*1024*1024){statusBox.textContent="حجم الملف أكبر من 100 ميجابايت.";return;}
- const data=new FormData(form);button.disabled=true;button.textContent="جاري التحليل…";
- statusBox.textContent="ورّاق بيقرأ المستند الآن. الملفات الكبيرة قد تستغرق وقتاً أطول.";
+ if(!file){statusBox.textContent=ui("choose");return;}
+ if(file.size>100*1024*1024){statusBox.textContent=ui("size");return;}
+ const data=new FormData(form);button.disabled=true;button.textContent=ui("loading");
+ statusBox.textContent=ui("reading");
  try{
   const response=await fetch("/api/analyze",{method:"POST",body:data});
-  const body=await response.json();if(!response.ok)throw new Error(body.error||"تعذر التحليل.");
-  const result=body.result||"لا توجد نتيجة.";statusBox.textContent=result;
-  currentTitle=file.name;saveHistory(file.name,result);
- }catch(err){statusBox.textContent=err.message||"حدث خطأ. حاول مرة أخرى.";}
- finally{button.disabled=false;button.textContent="ابدأ التحليل بالذكاء الاصطناعي";}
+  const body=await response.json();if(!response.ok)throw new Error(body.error||ui("failed"));
+  if (body.flashcards) {
+       currentTitle = file.name + " - Flashcards";
+       window.renderWaraqFlashcards(body.flashcards, languageSelect.value);
+       saveHistory(currentTitle, "تم إنشاء بطاقات مراجعة من الملف: " + file.name);
+     } else if (body.quiz) {
+       currentTitle = file.name + " - Waraq Quiz";
+       window.renderWaraqQuiz(body.quiz, languageSelect.value);
+       saveHistory(currentTitle, "تم إنشاء اختبار تفاعلي من الملف: " + file.name);
+     } else {
+       const result=body.result||ui("noResult");renderResult(result);
+       currentTitle=file.name;saveHistory(file.name,result);
+     }
+ }catch(err){statusBox.textContent=err.message||ui("error");}
+ finally{button.disabled=false;button.textContent=ui("start");}
 });
 document.getElementById("copy").addEventListener("click",async()=>{
  const text=statusBox.textContent.trim();if(!text)return;
- try{await navigator.clipboard.writeText(text);alert("تم نسخ النتيجة.");}
- catch{alert("المتصفح لم يسمح بالنسخ. حدّد النص وانسخه يدوياً.");}
+ try{await navigator.clipboard.writeText(text);alert(ui("copied"));}
+ catch{alert(ui("copyError"));}
 });
 document.getElementById("pdf").addEventListener("click",()=>{
- const text=statusBox.textContent.trim();if(!text){alert("لا توجد نتيجة لحفظها.");return;}
- const w=window.open("","_blank");if(!w){alert("اسمح بفتح النوافذ المنبثقة ثم حاول مرة أخرى.");return;}
+ const text=statusBox.textContent.trim();if(!text){alert(ui("noPdf"));return;}
+ const w=window.open("","_blank");if(!w){alert(ui("popup"));return;}
  const safe=text.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
  const safeTitle=currentTitle.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>${safeTitle}</title><style>body{font-family:Arial,sans-serif;padding:35px;line-height:2;white-space:pre-wrap;color:#17251f}h1{font-size:22px}</style><h1>${currentTitle.replace(/[&<>]/g,"")}</h1><div>${safe}</div><script>window.onload=()=>window.print()<\/script></html>`);
  w.document.close();
 });
 document.getElementById("clearHistory").addEventListener("click",()=>{
- if(confirm("تمسح كل النتائج المحفوظة على هذا المتصفح؟")){localStorage.removeItem(historyKey);renderHistory();}
+ if(confirm(ui("confirm"))){localStorage.removeItem(historyKey);renderHistory();}
 });
 renderHistory();
 </script>
+<script src="/quiz-player.js"></script>
+<script src="/flashcards.js"></script>
 </body></html>
